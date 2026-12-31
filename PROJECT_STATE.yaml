@@ -1,0 +1,20 @@
+# 替换项目名，设备键可自定义。治理设备指当前仓，其他设备仅记录位置。
+project_name: "<PROJECT_NAME>"
+profile: research  # research | dev | study
+current_phase: INIT
+governance_authority: local
+devices:
+  local: {description: "<PRIMARY_DEVICE>"}
+  # remote: {description: "<REMOTE_DEVICE>"}
+slots: {}  # 启用时移除 {}，再取消下方缩进示例的注释
+  # <SLOT>:
+  #   - id: "<ASSET_ID>"
+  #     device: local
+  #     status: ACTIVE  # PLANNED | PENDING | ACTIVE | SUPERSEDED
+  #     path: "<REPO_RELATIVE_PATH>"
+  #     sha256: "<FILE_SHA256>"  # 文件可选，目录省略
+  #     replaced_by: "<NEW_ID>"  # 仅 SUPERSEDED，指向同槽另一条记录
+manuscripts: []  # research 填入稿件文件或目录，相对仓根
+entrypoints:  # dev 必填两个真实、非空文件
+  spec: "<SPEC_FILE>"
+  tests: "<TEST_FILE>"
